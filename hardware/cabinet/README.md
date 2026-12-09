@@ -152,6 +152,7 @@ val result = facade.start(
 建议:
 
 - `JW` 设备优先显式传入 `doorCount`
+- JW SDK 留样柜的 `jwCommunicationVersion` 默认为 `2`（A133）；3568 需显式设置为 `3`，其他板型按厂家 SDK 要求配置
 - 现场串口不稳定时优先使用 `ports` 覆盖默认端口
 
 ## 控制器使用示例

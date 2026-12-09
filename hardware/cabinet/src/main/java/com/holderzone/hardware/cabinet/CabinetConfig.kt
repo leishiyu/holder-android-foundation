@@ -10,6 +10,8 @@ data class CabinetConfig(
     val vendorPreference: CabinetVendorPreference = CabinetVendorPreference.Auto,
     val ports: CabinetPortOverrides = CabinetPortOverrides(),
     val doorCount: Int? = null,
+    /** JW SDK 串口协议版本；A133 使用 2，3568 使用 3。 */
+    val jwCommunicationVersion: Int = 2,
     val probeTimeoutMs: Long = 450L,
     val heartbeat: HeartbeatConfig = HeartbeatConfig(),
     val calibrationStore: CalibrationStore = InMemoryCalibrationStore(),
@@ -17,6 +19,7 @@ data class CabinetConfig(
 ) {
     init {
         require(doorCount == null || doorCount > 0) { "doorCount must be positive when provided." }
+        require(jwCommunicationVersion > 0) { "jwCommunicationVersion must be positive." }
         require(probeTimeoutMs > 0) { "probeTimeoutMs must be greater than 0." }
     }
 }

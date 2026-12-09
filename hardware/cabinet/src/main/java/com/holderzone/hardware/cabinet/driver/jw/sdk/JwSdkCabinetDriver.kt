@@ -311,8 +311,12 @@ internal class JwSdkCabinetDriver private constructor(
             val manager = SampleDeviceManager.getInstance()
             deviceManager = manager
             manager.initCabinetInfo(1, doorCount)
-            manager.changeVersionCode(1)
-            manager.initSerialPort(cabinetPort.device, cabinetPort.baudRate)
+            manager.changeVersionCode(config.jwCommunicationVersion)
+            manager.initSerialPort(
+                cabinetPort.device,
+                cabinetPort.baudRate,
+                config.jwCommunicationVersion,
+            )
             manager.setWeightCalibration(currentSlope.toFloat())
             manager.setSampleDeviceCallBack(CabinetCallback())
             if (!probeOnly) {
